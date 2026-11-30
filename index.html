@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth"><head><script>(function(){
+function slug(s){
+  try{return s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s+/g,'-');}
+  catch(e){return s.trim().toLowerCase().replace(/[^a-z0-9\s_-]/g,'').replace(/\s+/g,'-');}
+}
+function findHashTarget(hash){
+  if(!hash||hash==='#')return null;
+  var raw=hash.charAt(0)==='#'?hash.slice(1):hash;
+  var dec=raw;
+  try{dec=decodeURIComponent(raw);}catch(e){}
+  var el=document.getElementById(raw)||document.getElementById(dec);
+  if(el)return el;
+  try{
+    if(typeof CSS!=='undefined'&&CSS.escape){
+      el=document.querySelector('[name="'+CSS.escape(raw)+'"]')||
+         document.querySelector('[name="'+CSS.escape(dec)+'"]');
+    }else{
+      var named=document.getElementsByName(raw);
+      if(named&&named.length>0)return named[0];
+    }
+  }catch(e){}
+  if(el)return el;
+  var targetSlug=slug(dec);
+  if(targetSlug){
+    var headings=document.querySelectorAll('h1,h2,h3,h4,h5,h6');
+    for(var i=0;i<headings.length;i++){
+      if(slug(headings[i].textContent||'')===targetSlug)return headings[i];
+    }
+  }
+  return null;
+}
+function getInPageHash(a,href){
+  if(href.charAt(0)==='#')return href;
+  try{
+    var u=new URL(href,window.location.href);
+    if(u.hash&&u.origin===window.location.origin&&u.pathname===window.location.pathname){
+      return u.hash;
+    }
+  }catch(e){}
+  return null;
+}
+function findAnchor(target){
+  var el=target instanceof Element?target:(target&&target.parentElement?target.parentElement:null);
+  return el&&typeof el.closest==='function'?el.closest('a'):null;
+}
+function configureAnchor(a){
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  if(getInPageHash(a,href)!==null)return;
+  var t=a.getAttribute('target');
+  if(!t||t.toLowerCase()!=='_blank'){a.setAttribute('target','_blank');}
+  if(!a.getAttribute('rel')){a.setAttribute('rel','noopener noreferrer');}
+}
+function configureAllAnchors(){
+  var anchors=document.querySelectorAll('a[href]');
+  for(var i=0;i<anchors.length;i++){configureAnchor(anchors[i]);}
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',configureAllAnchors,{once:true});
+}else{
+  configureAllAnchors();
+}
+document.addEventListener('click',function(event){
+  var a=findAnchor(event.target);
+  if(a)configureAnchor(a);
+},{capture:true});
+document.addEventListener('click',function(event){
+  if(event.defaultPrevented)return;
+  var a=findAnchor(event.target);
+  if(!a)return;
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  var hash=getInPageHash(a,href);
+  if(hash===null)return;
+  event.preventDefault();
+  if(hash==='#'){window.scrollTo({top:0,behavior:'smooth'});return;}
+  var targetEl=findHashTarget(hash);
+  if(targetEl){targetEl.scrollIntoView({behavior:'smooth',block:'start'});}
+});
+})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zehra, Sana Söylemek İstediklerim Var</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&amp;display=swap" rel="stylesheet">
+
+    <!-- Font Awesome İkonlar -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#09090b',
+                        charcoal: '#121216',
+                        carddark: '#16161c',
+                        navy: '#0f172a',
+                        gold: {
+                            light: '#f3e5ab',
+                            DEFAULT: '#d4af37',
+                            dark: '#aa8220',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Özel Kaydırma Çubuğu */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+
+        /* Yıldız & Parıltı Arka Plan Dokusu */
+        .star-bg {
+            background-image:
+                radial-gradient(1px 1px at 20px 30px, rgba(212, 175, 55, 0.35), rgba(0, 0, 0, 0)),
+                radial-gradient(1px 1px at 40px 70px, rgba(255, 255, 255, 0.2), rgba(0, 0, 0, 0)),
+                radial-gradient(1.5px 1.5px at 90px 40px, rgba(212, 175, 55, 0.25), rgba(0, 0, 0, 0)),
+                radial-gradient(1px 1px at 160px 120px, rgba(255, 255, 255, 0.15), rgba(0, 0, 0, 0));
+            background-repeat: repeat;
+            background-size: 250px 250px;
+        }
+
+        /* Altın Çerçeve Parıltısı */
+        .gold-glow {
+            box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.8), 0 0 25px -5px rgba(212, 175, 55, 0.14);
+        }
+
+        /* Ekolayzer Çubuk Animasyonu */
+        @keyframes eqBar {
+            0%, 100% { height: 4px; }
+            50% { height: 18px; }
+        }
+        .eq-playing .bar-1 { animation: eqBar 0.8s ease-in-out infinite; }
+        .eq-playing .bar-2 { animation: eqBar 0.6s ease-in-out infinite 0.2s; }
+        .eq-playing .bar-3 { animation: eqBar 0.9s ease-in-out infinite 0.4s; }
+        .eq-playing .bar-4 { animation: eqBar 0.7s ease-in-out infinite 0.1s; }
+
+        /* Aşağı Kaydırma Oku Animasyonu */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0); opacity: 0.7; }
+            50% { transform: translateY(8px); opacity: 1; }
+        }
+        .animate-float {
+            animation: floatSlow 2.4s ease-in-out infinite;
+        }
+
+        /* Scroll Reveal Geçişi */
+        .reveal-card {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-card.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Inter", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.right-4{right:1rem}.top-4{top:1rem}.top-5{top:1.25rem}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-10{margin-bottom:2.5rem}.mb-2{margin-bottom:0.5rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mb-9{margin-bottom:2.25rem}.mr-1{margin-right:0.25rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-6{margin-top:1.5rem}.mb-3{margin-bottom:0.75rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.hidden{display:none}.aspect-\[4\/5\]{aspect-ratio:4/5}.h-1\.5{height:0.375rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-2{height:0.5rem}.h-3{height:0.75rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-9{height:2.25rem}.h-\[1px\]{height:1px}.h-\[300px\]{height:300px}.h-\[320px\]{height:320px}.h-full{height:100%}.max-h-\[88vh\]{max-height:88vh}.max-h-\[540px\]{max-height:540px}.min-h-screen{min-height:100vh}.w-1{width:0.25rem}.w-1\.5{width:0.375rem}.w-10{width:2.5rem}.w-12{width:3rem}.w-16{width:4rem}.w-5{width:1.25rem}.w-9{width:2.25rem}.w-\[300px\]{width:300px}.w-\[320px\]{width:320px}.w-\[92\%\]{width:92%}.w-full{width:100%}.w-6{width:1.5rem}.min-w-0{min-width:0px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-1\.5{gap:0.375rem}.gap-4{gap:1rem}.space-y-24 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(6rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(6rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.scroll-smooth{scroll-behavior:smooth}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-lg{border-radius:0.5rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-gold{--tw-border-opacity:1;border-color:rgb(212 175 55 / var(--tw-border-opacity, 1))}.border-gold\/15{border-color:rgb(212 175 55 / 0.15)}.border-gold\/20{border-color:rgb(212 175 55 / 0.2)}.border-gold\/25{border-color:rgb(212 175 55 / 0.25)}.border-gold\/30{border-color:rgb(212 175 55 / 0.3)}.border-gold\/40{border-color:rgb(212 175 55 / 0.4)}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-white\/5{border-color:rgb(255 255 255 / 0.05)}.bg-black\/80{background-color:rgb(0 0 0 / 0.8)}.bg-carddark\/90{background-color:rgb(22 22 28 / 0.9)}.bg-charcoal{--tw-bg-opacity:1;background-color:rgb(18 18 22 / var(--tw-bg-opacity, 1))}.bg-charcoal\/45{background-color:rgb(18 18 22 / 0.45)}.bg-charcoal\/95{background-color:rgb(18 18 22 / 0.95)}.bg-gold{--tw-bg-opacity:1;background-color:rgb(212 175 55 / var(--tw-bg-opacity, 1))}.bg-gold\/10{background-color:rgb(212 175 55 / 0.1)}.bg-gold\/5{background-color:rgb(212 175 55 / 0.05)}.bg-obsidian{--tw-bg-opacity:1;background-color:rgb(9 9 11 / var(--tw-bg-opacity, 1))}.bg-obsidian\/60{background-color:rgb(9 9 11 / 0.6)}.bg-obsidian\/70{background-color:rgb(9 9 11 / 0.7)}.bg-white\/5{background-color:rgb(255 255 255 / 0.05)}.bg-carddark{--tw-bg-opacity:1;background-color:rgb(22 22 28 / var(--tw-bg-opacity, 1))}.bg-gold\/60{background-color:rgb(212 175 55 / 0.6)}.bg-navy\/60{background-color:rgb(15 23 42 / 0.6)}.bg-navy\/90{background-color:rgb(15 23 42 / 0.9)}.bg-obsidian\/90{background-color:rgb(9 9 11 / 0.9)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.bg-gradient-to-t{background-image:linear-gradient(to top, var(--tw-gradient-stops))}.from-gold-dark{--tw-gradient-from:#aa8220 var(--tw-gradient-from-position);--tw-gradient-to:rgb(170 130 32 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-transparent{--tw-gradient-from:transparent var(--tw-gradient-from-position);--tw-gradient-to:rgb(0 0 0 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-carddark{--tw-gradient-from:#16161c var(--tw-gradient-from-position);--tw-gradient-to:rgb(22 22 28 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-gold{--tw-gradient-to:rgb(212 175 55 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #d4af37 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-gold\/60{--tw-gradient-to:rgb(212 175 55 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(212 175 55 / 0.6) var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-transparent{--tw-gradient-to:rgb(0 0 0 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), transparent var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-gold-dark{--tw-gradient-to:#aa8220 var(--tw-gradient-to-position)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.object-cover{object-fit:cover}.object-center{object-position:center}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-24{padding-top:6rem;padding-bottom:6rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.pb-0{padding-bottom:0px}.pb-4{padding-bottom:1rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.text-center{text-align:center}.font-sans{font-family:"Inter", sans-serif}.font-serif{font-family:"Playfair Display", Georgia, serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-light{font-weight:300}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[0\.25em\]{letter-spacing:0.25em}.tracking-\[0\.2em\]{letter-spacing:0.2em}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-gold{--tw-text-opacity:1;color:rgb(212 175 55 / var(--tw-text-opacity, 1))}.text-gold-light{--tw-text-opacity:1;color:rgb(243 229 171 / var(--tw-text-opacity, 1))}.text-gold\/80{color:rgb(212 175 55 / 0.8)}.text-gold\/90{color:rgb(212 175 55 / 0.9)}.text-obsidian{--tw-text-opacity:1;color:rgb(9 9 11 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-zinc-200{--tw-text-opacity:1;color:rgb(228 228 231 / var(--tw-text-opacity, 1))}.text-zinc-300{--tw-text-opacity:1;color:rgb(212 212 216 / var(--tw-text-opacity, 1))}.text-zinc-400{--tw-text-opacity:1;color:rgb(161 161 170 / var(--tw-text-opacity, 1))}.text-zinc-500{--tw-text-opacity:1;color:rgb(113 113 122 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-zinc-500::placeholder{--tw-placeholder-opacity:1;color:rgb(113 113 122 / var(--tw-placeholder-opacity, 1))}.opacity-40{opacity:0.4}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.blur-\[110px\]{--tw-blur:blur(110px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.blur-\[120px\]{--tw-blur:blur(120px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-xl{--tw-backdrop-blur:blur(24px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-500{transition-duration:500ms}.duration-700{transition-duration:700ms}.selection\:bg-gold\/30 *::selection{background-color:rgb(212 175 55 / 0.3)}.selection\:text-gold-light *::selection{--tw-text-opacity:1;color:rgb(243 229 171 / var(--tw-text-opacity, 1))}.selection\:bg-gold\/30::selection{background-color:rgb(212 175 55 / 0.3)}.selection\:text-gold-light::selection{--tw-text-opacity:1;color:rgb(243 229 171 / var(--tw-text-opacity, 1))}.hover\:border-gold\/30:hover{border-color:rgb(212 175 55 / 0.3)}.hover\:bg-gold:hover{--tw-bg-opacity:1;background-color:rgb(212 175 55 / var(--tw-bg-opacity, 1))}.hover\:bg-gold-light:hover{--tw-bg-opacity:1;background-color:rgb(243 229 171 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/10:hover{background-color:rgb(255 255 255 / 0.1)}.hover\:bg-navy:hover{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.hover\:text-gold:hover{--tw-text-opacity:1;color:rgb(212 175 55 / var(--tw-text-opacity, 1))}.hover\:text-obsidian:hover{--tw-text-opacity:1;color:rgb(9 9 11 / var(--tw-text-opacity, 1))}.hover\:text-gold-light:hover{--tw-text-opacity:1;color:rgb(243 229 171 / var(--tw-text-opacity, 1))}.hover\:brightness-110:hover{--tw-brightness:brightness(1.1);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.focus\:border-gold:focus{--tw-border-opacity:1;border-color:rgb(212 175 55 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-\[1\.02\]{--tw-scale-x:1.02;--tw-scale-y:1.02;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:border-gold{--tw-border-opacity:1;border-color:rgb(212 175 55 / var(--tw-border-opacity, 1))}.group:hover .group-hover\:bg-gold\/10{background-color:rgb(212 175 55 / 0.1)}@media (min-width: 640px){.sm\:aspect-\[4\/4\]{aspect-ratio:4/4}.sm\:h-\[480px\]{height:480px}.sm\:h-\[540px\]{height:540px}.sm\:w-\[480px\]{width:480px}.sm\:w-\[540px\]{width:540px}.sm\:w-auto{width:auto}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:space-y-32 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(8rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(8rem * var(--tw-space-y-reverse))}.sm\:p-12{padding:3rem}.sm\:p-14{padding:3.5rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-28{padding-top:7rem;padding-bottom:7rem}.sm\:py-32{padding-top:8rem;padding-bottom:8rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}}@media (min-width: 768px){.md\:text-6xl{font-size:3.75rem;line-height:1}}</style></head>
+<body class="bg-obsidian text-zinc-200 font-sans antialiased selection:bg-gold/30 selection:text-gold-light overflow-x-hidden">
+
+    <!-- Tekil Ses Oynatıcı -->
+    <audio id="global-audio" preload="none"></audio>
+
+    <!-- Sağ Üst Köşe: Özelleştirme Paneli Tetikleyicisi -->
+    
+
+    <!-- Alt Yüzen Aktif Şarkı Göstergesi -->
+    <div id="floating-player" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 hidden w-[92%] max-w-md">
+        <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-charcoal/95 border border-gold/40 backdrop-blur-xl shadow-2xl">
+            <div class="flex items-center gap-3 min-w-0">
+                <div id="floating-eq" class="eq-playing flex items-end gap-1 h-5 w-5 shrink-0 justify-center">
+                    <span class="bar-1 w-1 bg-gold rounded-full h-2"></span>
+                    <span class="bar-2 w-1 bg-gold rounded-full h-4"></span>
+                    <span class="bar-3 w-1 bg-gold rounded-full h-3"></span>
+                    <span class="bar-4 w-1 bg-gold rounded-full h-2"></span>
+                </div>
+                <div class="truncate">
+                    <p class="text-[10px] uppercase tracking-widest text-gold/80 font-medium">Şu An Çalıyor</p>
+                    <p id="floating-song-title" class="text-xs sm:text-sm font-medium text-white truncate">Umut Kaya - Mor Yazma</p>
+                </div>
+            </div>
+            <button type="button" onclick="stopCurrentAudio()" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 text-xs transition shrink-0 cursor-pointer">
+                <i class="fa-solid fa-stop mr-1 text-gold"></i> Durdur
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 1. GİRİŞ EKRANI (HERO SECTION)             -->
+    <!-- ========================================== -->
+    <header class="relative min-h-screen flex flex-col items-center justify-center px-5 py-16 text-center star-bg overflow-hidden border-b border-white/5">
+        <div class="absolute inset-0 pointer-events-none flex items-center justify-center">
+            <div class="w-[320px] h-[320px] sm:w-[540px] sm:h-[540px] rounded-full bg-gold/5 blur-[110px]"></div>
+        </div>
+
+        <div class="relative z-10 max-w-2xl w-full p-8 sm:p-14 rounded-3xl border border-gold/20 bg-charcoal/45 backdrop-blur-sm gold-glow">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/25 bg-gold/5 text-gold text-xs tracking-[0.2em] uppercase mb-8">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+                <span>Dokuz Kare • Dokuz Şarkı</span>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl font-semibold text-white leading-tight tracking-tight mb-6">
+                Zehra, Sana Söylemek <span class="italic text-gold font-normal">İstediklerim Var</span>
+            </h1>
+
+            <div class="w-16 h-[1px] bg-gradient-to-r from-transparent via-gold/60 to-transparent mx-auto mb-6"></div>
+
+            <p class="text-zinc-300 text-base sm:text-lg font-light leading-relaxed max-w-lg mx-auto mb-10">
+                Aşağı kaydır ve zamanı birlikte geri alalım.
+            </p>
+
+            <a href="#bolum-1" class="inline-flex flex-col items-center gap-2 text-gold/90 hover:text-gold transition group">
+                <span class="text-xs uppercase tracking-[0.25em] font-medium">Hikayemize Başla</span>
+                <span class="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center group-hover:border-gold group-hover:bg-gold/10 transition animate-float mt-1">
+                    <i class="fa-solid fa-chevron-down text-sm"></i>
+                </span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- 2. DOKUZ BÖLÜMLÜK ANI AKIŞI               -->
+    <!-- ========================================== -->
+    <main id="memories-container" class="max-w-3xl mx-auto px-4 sm:px-6 py-20 sm:py-28 space-y-24 sm:space-y-32">
+                <article id="bolum-1" class="reveal-card relative rounded-3xl bg-carddark border border-white/10 hover:border-gold/30 transition-colors duration-500 overflow-hidden gold-glow is-visible">
+                    <div class="px-6 sm:px-8 pt-6 pb-4 flex items-center justify-between border-b border-white/5">
+                        <span class="text-xs uppercase tracking-[0.2em] text-gold font-medium">Bölüm 01 • İlk Tanışma / Masum Günler</span>
+                        <span class="font-serif italic text-zinc-500 text-sm">01 / 09</span>
+                    </div>
+
+                    <div class="p-4 sm:p-6 pb-0">
+                        <div class="relative rounded-2xl overflow-hidden bg-obsidian border border-gold/15 aspect-[4/5] sm:aspect-[4/4] max-h-[540px] mx-auto group">
+                            <img id="img-preview-1" src="chapter-01.jpg" onerror="this.onerror=null; this.src='https://placehold.co/800x1000/16161c/d4af37?text=Bolum+01%0AEn%20Saf%20Ba%C5%9Flang%C4%B1%C3%A7';" alt="En Saf Başlangıç" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]">
+                            <div class="absolute inset-0 bg-gradient-to-t from-carddark via-transparent to-transparent opacity-40 pointer-events-none"></div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 space-y-6">
+                        <div>
+                            <h2 class="font-serif text-2xl sm:text-3xl text-white font-semibold mb-3 tracking-tight">
+                                En Saf Başlangıç
+                            </h2>
+                            <p class="text-zinc-300 text-sm sm:text-base font-light leading-relaxed">
+                                "Her şeyin en saf, en masum olduğu zamanlar... Gezi yollarında kulağımızda 'Mor Yazma' çalarken, omzuma yaslandığın o ilk anlardaki huzuru hiç unutmadım."
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div id="eq-1" class="flex items-end gap-1 h-5 w-6 shrink-0 justify-center">
+                                    <span class="bar-1 w-1 bg-gold/60 rounded-full h-1.5 transition-all"></span>
+                                    <span class="bar-2 w-1 bg-gold/60 rounded-full h-3 transition-all"></span>
+                                    <span class="bar-3 w-1 bg-gold/60 rounded-full h-2 transition-all"></span>
+                                    <span class="bar-4 w-1 bg-gold/60 rounded-full h-1.5 transition-all"></span>
+                                </div>
+                                <div class="truncate">
+                                    <p class="text-[11px] uppercase tracking-widest text-zinc-400">Bu Anının Şarkısı</p>
+                                    <p class="text-sm font-medium text-gold-light truncate">Umut Kaya - Mor Yazma</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <a href="https://www.youtube.com/results?search_query=Umut%20Kaya%20-%20Mor%20Yazma%20dinle" target="_blank" rel="noopener noreferrer" title="Şarkıyı tarayıcıda / YouTube'da aç" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-navy/90 hover:bg-navy text-zinc-200 hover:text-gold-light border border-white/15 text-xs font-medium transition-all">
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-gold text-[11px]"></i>
+                                    <span>YouTube / Ara</span>
+                                </a>
+                                <button type="button" id="play-btn-1" onclick="toggleChapterAudio(1)" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gold/10 hover:bg-gold text-gold hover:text-obsidian border border-gold/40 text-xs sm:text-sm font-medium transition-all cursor-pointer">
+                                    <i id="play-icon-1" class="fa-solid fa-play"></i>
+                                    <span id="play-text-1">Şarkıyı Çal</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                
+                <article id="bolum-2" class="reveal-card relative rounded-3xl bg-carddark border border-white/10 hover:border-gold/30 transition-colors duration-500 overflow-hidden gold-glow is-visible">
+                    <div class="px-6 sm:px-8 pt-6 pb-4 flex items-center justify-between border-b border-white/5">
+                        <span class="text-xs uppercase tracking-[0.2em] text-gold font-medium">Bölüm 02 • Okuldaki Maskeli An</span>
+                        <span class="font-serif italic text-zinc-500 text-sm">02 / 09</span>
+                    </div>
+
+                    <div class="p-4 sm:p-6 pb-0">
+                        <div class="relative rounded-2xl overflow-hidden bg-obsidian border border-gold/15 aspect-[4/5] sm:aspect-[4/4] max-h-[540px] mx-auto group">
+                            <img id="img-preview-2" src="chapter-02.jpg" onerror="this.onerror=null; this.src='https://placehold.co/800x1000/16161c/d4af37?text=Bolum+02%0AOkulda%20Maskeli%20E%C4%9Flenceli%20An';" alt="Okulda Maskeli Eğlenceli An" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]">
+                            <div class="absolute inset-0 bg-gradient-to-t from-carddark via-transparent to-transparent opacity-40 pointer-events-none"></div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 space-y-6">
+                        <div>
+                            <h2 class="font-serif text-2xl sm:text-3xl text-white font-semibold mb-3 tracking-tight">
+                                Okulda Maskeli Eğlenceli An
+                            </h2>
+                            <p class="text-zinc-300 text-sm sm:text-base font-light leading-relaxed">
+                                "Okul koridorlarında senin getirdiğin maskelerle neşelendiğimiz, her şeye rağmen sadece yan yana olduğumuz için içimizin kıpır kıpır olduğu o eğlenceli gün... En sıradan anı bile seninle güzelleşiyordu."
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div id="eq-2" class="flex items-end gap-1 h-5 w-6 shrink-0 justify-center">
+                                    <span class="bar-1 w-1 bg-gold/60 rounded-full h-1.5 transition-all"></span>
+                                    <span class="bar-2 w-1 bg-gold/60 rounded-full h-3 transition-all"></span>
+                                    <span class="bar-3 w-1 bg-gold/60 rounded-full h-2 transition-all"></span>
+                                    <span class="bar-4 w-1 bg-gold/60 rounded-full h-1.5 transition-all"></span>
+                                </div>
+                                <div class="truncate">
+                                    <p class="text-[11px] uppercase tracking-widest text-zinc-400">Bu Anının Şarkısı</p>
+                                    <p class="text-sm font-medium text-gold-light truncate">Pinhani - Hele Bi Gel</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <a href="https://www.youtube.com/results?search_query=Pinhani%20-%20Hele%20Bi%20Gel%20dinle" target="_blank" rel="noopener noreferrer" title="Şarkıyı tarayıcıda / YouTube'da aç" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-navy/90 hover:bg-navy text-zinc-200 hover:text-gold-light border border-white/15 text-xs font-medium transition-all">
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-gold text-[11px]"></i>
+                                    <span>YouTube / Ara</span>
+                                </a>
+                                <button type="button" id="play-btn-2" onclick="toggleChapterAudio(2)" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gold/10 hover:bg-gold text-gold hover:text-obsidian border border-gold/40 text-xs sm:text-sm font-medium transition-all cursor-pointer">
+                                    <i id="play-icon-2" class="fa-solid fa-play"></i>
+                                    <span id="play-text-2">Şarkıyı Çal</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                
+                <article id="bolum-3" class="reveal-card relative rounded-3xl bg-carddark border border-white/10 hover:border-gold/30 transition-colors duration-500 overflow-hidden gold-glow is-visible">
+                    <div class="px-6 sm:px-8 pt-6 pb-4 flex items-center justify-between border-b border-white/5">
+                        <span class="text-xs uppercase tracking-[0.2em] text-gold font-medium">Bölüm 03 • Göz Göze Bakış ve Mezuniyet</span>
+                        <span class="font-serif italic text-zinc-500 text-sm">03 / 09</span>
+                    </div>
+
+                    <div class="p-4 sm:p-6 pb-0">
+                        <div class="relative rounded-2xl overflow-hidden bg-obsidian border border-gold/15 aspect-[4/5] sm:aspect-[4/4] max-h-[540px] mx-auto group">
+                            <img id="img-preview-3" src="chapter-03.jpg" onerror="this.onerror=null; this.src='https://placehold.co/800x1000/16161c/d4af37?text=Bolum+03%0AG%C3%B6z%20G%C3%B6ze%20Bak%C4%B1%C5%9F%20ve%20Mezuniyet';" alt="Göz Göze Bakış ve Mezuniyet" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]">
+                            <div class="absolute inset-0 bg-gradient-to-t from-carddark via-transparent to-transparent opacity-40 pointer-events-none"></div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 space-y-6">
+                        <div>
+                            <h2 class="font-serif text-2xl sm:text-3xl text-white font-semibold mb-3 tracking-tight">
+                                Göz Göze Bakış ve Mezuniyet
+                            </h2>
+                            <p class="text-zinc-300 text-sm sm:text-base font-light leading-relaxed">
+                                "Okul sıralarında göz göze geldiğimiz, sessizce birbirimizi anladığımız o derin bakışlar ve mezuniyet gününe uzanan yolculuk... Zaman geçti ama gözlerinin içine baktığımda hissettiklerim hiç eksilmedi."
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div id="eq-3" class="flex items-end gap-1 h-5 w-6 shrink-0 justify-center">
+                                    <span class="bar-1 w-1 bg-gold/60 rounded-full h-1.5 transition-all"></span>
+                                    <span class="bar-2 w-1 bg-gold/60 rounded-full h-3 transition-all"></span>
+                                    <span class="bar-3 w-1 bg-gold/60 rounded-full h-2 transition-all"></span>
+                                    <span class="bar-4 w-1 bg-gold/60 rounded-full h-1.5 transition-all"></span>
+                                </div>
+                                <div class="truncate">
+                                    <p class="text-[11px] uppercase tracking-widest text-zinc-400">Bu Anının Şarkısı</p>
+                                    <p class="text-sm font-medium text-gold-light truncate">Yüzyüzeyken Konuşuruz - Dinle Beni Bi'</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <a href="https://www.youtube.com/results?search_query=Y%C3%BCzy%C3%BCzeyken%20Konu%C5%9Furuz%20-%20Dinle%20Beni%20Bi'%20dinle" target="_blank" rel="noopener noreferrer" title="Şarkıyı tarayıcıda / YouTube'da aç" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-navy/90 hover:bg-navy text-zinc-200 hover:text-gold-light border border-white/15 text-xs font-medium transition-all">
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-gold text-[11px]"></i>
+                                    <span>YouTube / Ara</span>
+                                </a>
+                                <button type="button" id="play-btn-3" onclick="toggleChapterAudio(3)" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gold/10 hover:bg-gold text-gold hover:text-obsidian border border-gold/40 text-xs sm:text-sm font-medium transition-all cursor-pointer">
+                                    <i id="play-icon-3" class="fa-solid fa-play"></i>
+                                    <span id="play-text-3">Şarkıyı Çal</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                
+                <article id="bolum-4" class="reveal-card relative rounded-3xl bg-carddark border border-white/10 hover:border-gold/30 transition-colors duration-500 overflow-hidden gold-glow is-visible">
+                    <div class="px-6 sm:px-8 pt-6 pb-4 flex items-center justify-between border-b border-white/5">
+                        <span class="text-xs uppercase tracking-[0.2em] text-gold font-medium">Bölüm 04 • Pınarbaşı Buluşması</span>
+                        <span class="font-serif italic text-zinc-500 text-sm">04 / 09</span>
+                    </div>
+
+                    <div class="p-4 sm:p-6 pb-0">
+                        <div class="relative rounded-2xl overflow-hidden bg-obsidian border border-gold/15 aspect-[4/5] sm:aspect-[4/4] max-h-[540px] mx-auto group">
+                            <img id="img-preview-4" src="chapter-04.jpg" onerror="this.onerror=null; this.src='https://placehold.co/800x1000/16161c/d4af37?text=Bolum+04%0AP%C4%B1narba%C5%9F%C4%B1%20Bulu%C5%9Fmas%C4%B1%20ve%20Derin%20Sohbet';" alt="Pınarbaşı Buluşması ve Derin Sohbet" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]">
+                            <div class="absolute inset-0 bg-gradient-to-t from-carddark via-transparent to-transparent opacity-40 pointer-events-none"></div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 space-y-6">
+                        <div>
+                            <h2 class="font-serif text-2xl sm:text-3xl text-white font-semibold mb-3 tracking-tight">
+                                Pınarbaşı Buluşması ve Derin Sohbet
+                            </h2>
+                            <p class="text-zinc-300 text-sm sm:text-base font-light leading-relaxed">
+                                "Uzun bir ayrılığın ardından yeniden kavuştuğumuz o gün... Dışarıda buluşabildiğimiz nadir anlardan birinde Pınarbaşı'nda bol bol sarılıp içimizi açtığımız, derin sohbetlerle birbirimize yeniden yaklaştığımız o gün kalbimde bambaşka bir yerde duruyor."
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div id="eq-4" class="flex items-end gap-1 h-5 w-6 shrink-0 justify-center">
+                                    <span class="bar-1 w-1 bg-gold/60 rounded-full h-1.5 transition-all"></span>
+                                    <span class="bar-2 w-1 bg-gold/60 rounded-full h-3 transition-all"></span>
+                                    <span class="bar-3 w-1 bg-gold/60 rounded-full h-2 transition-all"></span>
+                                    <span class="bar-4 w-1 bg-gold/60 rounded-full h-1.5 transition-all"></span>
+                                </div>
+                                <div class="truncate">
+                                    <p class="text-[11px] uppercase tracking-widest text-zinc-400">Bu Anının Şarkısı</p>
+                                    <p class="text-sm font-medium text-gold-light truncate">Pınar Başından Bulanır</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <a href="https://www.youtube.com/results?search_query=P%C4%B1nar%20Ba%C5%9F%C4%B1ndan%20Bulan%C4%B1r%20dinle" target="_blank" rel="noopener noreferrer" title="Şarkıyı tarayıcıda / YouTube'da aç" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-navy/90 hover:bg-navy text-zinc-200 hover:text-gold-light border border-white/15 text-xs font-medium transition-all">
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-gold text-[11px]"></i>
+                                    <span>YouTube / Ara</span>
+                                </a>
+                                <button type="button" id="play-btn-4" onclick="toggleChapterAudio(4)" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gold/10 hover:bg-gold text-gold hover:text-obsidian border border-gold/40 text-xs sm:text-sm font-medium transition-all cursor-pointer">
+                                    <i id="play-icon-4" class="fa-solid fa-play"></i>
+                                    <span id="play-text-4">Şarkıyı Çal</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                
+                <article id="bolum-5" class="reveal-card relative rounded-3xl bg-carddark border border-white/10 hover:border-gold/30 transition-colors duration-500 overflow-hidden gold-glow is-visible">
+                    <div class="px-6 sm:px-8 pt-6 pb-4 flex items-center justify-between border-b border-white/5">
+                        <span class="text-xs uppercase tracking-[0.2em] text-gold font-medium">Bölüm 05 • İstanbul Dönüşü</span>
+                        <span class="font-serif italic text-zinc-500 text-sm">05 / 09</span>
+                    </div>
+
+                    <div class="p-4 sm:p-6 pb-0">
+                        <div class="relative rounded-2xl overflow-hidden bg-obsidian border border-gold/15 aspect-[4/5] sm:aspect-[4/4] max-h-[540px] mx-auto group">
+                            <img id="img-preview-5" src="chapter-05.jpg" onerror="this.onerror=null; this.src='https://placehold.co/800x1000/16161c/d4af37?text=Bolum+05%0A%C4%B0stanbul%20D%C3%B6n%C3%BC%C5%9F%C3%BC%20S%C3%BCpermarket%20An%C4%B1s%C4%B1';" alt="İstanbul Dönüşü Süpermarket Anısı" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]">
+                            <div class="absolute inset-0 bg-gradient-to-t from-carddark via-transparent to-transparent opacity-40 pointer-events-none"></div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 space-y-6">
+                        <div>
+                            <h2 class="font-serif text-2xl sm:text-3xl text-white font-semibold mb-3 tracking-tight">
+                                İstanbul Dönüşü Süpermarket Anısı
+                            </h2>
+                            <p class="text-zinc-300 text-sm sm:text-base font-light leading-relaxed">
+                                "İstanbul'dan yeni gelmiştim ve senin için aldığım hediyelerle kavuşmuştuk. Süpermarket reyonları arasında oyalandığımız, topla oynadığımız, resmen evli çiftler gibi takıldığımız o gün... En sevdiğim günlerden biri olarak içimde yaşıyor."
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div id="eq-5" class="flex items-end gap-1 h-5 w-6 shrink-0 justify-center">
+                                    <span class="bar-1 w-1 bg-gold/60 rounded-full h-1.5 transition-all"></span>
+                                    <span class="bar-2 w-1 bg-gold/60 rounded-full h-3 transition-all"></span>
+                                    <span class="bar-3 w-1 bg-gold/60 rounded-full h-2 transition-all"></span>
+                                    <span class="bar-4 w-1 bg-gold/60 rounded-full h-1.5 transition-all"></span>
+                                </div>
+                                <div class="truncate">
+                                    <p class="text-[11px] uppercase tracking-widest text-zinc-400">Bu Anının Şarkısı</p>
+                                    <p class="text-sm font-medium text-gold-light truncate">Emre Aydın - Belki Bir Gün Özlersin</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <a href="https://www.youtube.com/results?search_query=Emre%20Ayd%C4%B1n%20-%20Belki%20Bir%20G%C3%BCn%20%C3%96zlersin%20dinle" target="_blank" rel="noopener noreferrer" title="Şarkıyı tarayıcıda / YouTube'da aç" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-navy/90 hover:bg-navy text-zinc-200 hover:text-gold-light border border-white/15 text-xs font-medium transition-all">
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-gold text-[11px]"></i>
+                                    <span>YouTube / Ara</span>
+                                </a>
+                                <button type="button" id="play-btn-5" onclick="toggleChapterAudio(5)" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gold/10 hover:bg-gold text-gold hover:text-obsidian border border-gold/40 text-xs sm:text-sm font-medium transition-all cursor-pointer">
+                                    <i id="play-icon-5" class="fa-solid fa-play"></i>
+                                    <span id="play-text-5">Şarkıyı Çal</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                
+                <article id="bolum-6" class="reveal-card relative rounded-3xl bg-carddark border border-white/10 hover:border-gold/30 transition-colors duration-500 overflow-hidden gold-glow is-visible">
+                    <div class="px-6 sm:px-8 pt-6 pb-4 flex items-center justify-between border-b border-white/5">
+                        <span class="text-xs uppercase tracking-[0.2em] text-gold font-medium">Bölüm 06 • Sınıf Kapısı</span>
+                        <span class="font-serif italic text-zinc-500 text-sm">06 / 09</span>
+                    </div>
+
+                    <div class="p-4 sm:p-6 pb-0">
+                        <div class="relative rounded-2xl overflow-hidden bg-obsidian border border-gold/15 aspect-[4/5] sm:aspect-[4/4] max-h-[540px] mx-auto group">
+                            <img id="img-preview-6" src="chapter-06.jpg" onerror="this.onerror=null; this.src='https://placehold.co/800x1000/16161c/d4af37?text=Bolum+06%0AS%C4%B1n%C4%B1f%20Kap%C4%B1s%C4%B1ndaki%20Kare';" alt="Sınıf Kapısındaki Kare" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]">
+                            <div class="absolute inset-0 bg-gradient-to-t from-carddark via-transparent to-transparent opacity-40 pointer-events-none"></div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 space-y-6">
+                        <div>
+                            <h2 class="font-serif text-2xl sm:text-3xl text-white font-semibold mb-3 tracking-tight">
+                                Sınıf Kapısındaki Kare
+                            </h2>
+                            <p class="text-zinc-300 text-sm sm:text-base font-light leading-relaxed">
+                                "Sabah sınıfın kapısında çekildiğimiz o kare... Başkalarına sıradan gelebilir ama seninle geçen her gün, her an benim için çok özeldi; o sabahın tazeliğini ve güzelliğini kelimelere sığdırmak zor."
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div id="eq-6" class="flex items-end gap-1 h-5 w-6 shrink-0 justify-center">
+                                    <span class="bar-1 w-1 bg-gold/60 rounded-full h-1.5 transition-all"></span>
+                                    <span class="bar-2 w-1 bg-gold/60 rounded-full h-3 transition-all"></span>
+                                    <span class="bar-3 w-1 bg-gold/60 rounded-full h-2 transition-all"></span>
+                                    <span class="bar-4 w-1 bg-gold/60 rounded-full h-1.5 transition-all"></span>
+                                </div>
+                                <div class="truncate">
+                                    <p class="text-[11px] uppercase tracking-widest text-zinc-400">Bu Anının Şarkısı</p>
+                                    <p class="text-sm font-medium text-gold-light truncate">Hersi Zerdüş - Kurban Olurum</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <a href="https://www.youtube.com/results?search_query=Hersi%20Zerd%C3%BC%C5%9F%20-%20Kurban%20Olurum%20dinle" target="_blank" rel="noopener noreferrer" title="Şarkıyı tarayıcıda / YouTube'da aç" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-navy/90 hover:bg-navy text-zinc-200 hover:text-gold-light border border-white/15 text-xs font-medium transition-all">
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-gold text-[11px]"></i>
+                                    <span>YouTube / Ara</span>
+                                </a>
+                                <button type="button" id="play-btn-6" onclick="toggleChapterAudio(6)" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gold/10 hover:bg-gold text-gold hover:text-obsidian border border-gold/40 text-xs sm:text-sm font-medium transition-all cursor-pointer">
+                                    <i id="play-icon-6" class="fa-solid fa-play"></i>
+                                    <span id="play-text-6">Şarkıyı Çal</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                
+                <article id="bolum-7" class="reveal-card relative rounded-3xl bg-carddark border border-white/10 hover:border-gold/30 transition-colors duration-500 overflow-hidden gold-glow is-visible">
+                    <div class="px-6 sm:px-8 pt-6 pb-4 flex items-center justify-between border-b border-white/5">
+                        <span class="text-xs uppercase tracking-[0.2em] text-gold font-medium">Bölüm 07 • Yanak Yanağa</span>
+                        <span class="font-serif italic text-zinc-500 text-sm">07 / 09</span>
+                    </div>
+
+                    <div class="p-4 sm:p-6 pb-0">
+                        <div class="relative rounded-2xl overflow-hidden bg-obsidian border border-gold/15 aspect-[4/5] sm:aspect-[4/4] max-h-[540px] mx-auto group">
+                            <img id="img-preview-7" src="chapter-07.jpg" onerror="this.onerror=null; this.src='https://placehold.co/800x1000/16161c/d4af37?text=Bolum+07%0AYanak%20Yana%C4%9Fa%20Yak%C4%B1n%20Kare';" alt="Yanak Yanağa Yakın Kare" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]">
+                            <div class="absolute inset-0 bg-gradient-to-t from-carddark via-transparent to-transparent opacity-40 pointer-events-none"></div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 space-y-6">
+                        <div>
+                            <h2 class="font-serif text-2xl sm:text-3xl text-white font-semibold mb-3 tracking-tight">
+                                Yanak Yanağa Yakın Kare
+                            </h2>
+                            <p class="text-zinc-300 text-sm sm:text-base font-light leading-relaxed">
+                                "Sadece gözlerimizin göründüğü bu yakın karede sanki gözlerimizin içi gülüyor... Gözlerine baktığımda aşkı, sevdayı, saygıyı, geleceğimi ve içten içe büyüyemeyen o çocuğu görüyordum. Yanağın yanağımın üstündeyken içim kıpır kıpırdı."
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div id="eq-7" class="flex items-end gap-1 h-5 w-6 shrink-0 justify-center">
+                                    <span class="bar-1 w-1 bg-gold/60 rounded-full h-1.5 transition-all"></span>
+                                    <span class="bar-2 w-1 bg-gold/60 rounded-full h-3 transition-all"></span>
+                                    <span class="bar-3 w-1 bg-gold/60 rounded-full h-2 transition-all"></span>
+                                    <span class="bar-4 w-1 bg-gold/60 rounded-full h-1.5 transition-all"></span>
+                                </div>
+                                <div class="truncate">
+                                    <p class="text-[11px] uppercase tracking-widest text-zinc-400">Bu Anının Şarkısı</p>
+                                    <p class="text-sm font-medium text-gold-light truncate">Gözlerinde Ki Ay Mavi</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <a href="https://www.youtube.com/results?search_query=G%C3%B6zlerinde%20Ki%20Ay%20Mavi%20dinle" target="_blank" rel="noopener noreferrer" title="Şarkıyı tarayıcıda / YouTube'da aç" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-navy/90 hover:bg-navy text-zinc-200 hover:text-gold-light border border-white/15 text-xs font-medium transition-all">
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-gold text-[11px]"></i>
+                                    <span>YouTube / Ara</span>
+                                </a>
+                                <button type="button" id="play-btn-7" onclick="toggleChapterAudio(7)" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gold/10 hover:bg-gold text-gold hover:text-obsidian border border-gold/40 text-xs sm:text-sm font-medium transition-all cursor-pointer">
+                                    <i id="play-icon-7" class="fa-solid fa-play"></i>
+                                    <span id="play-text-7">Şarkıyı Çal</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                
+                <article id="bolum-8" class="reveal-card relative rounded-3xl bg-carddark border border-white/10 hover:border-gold/30 transition-colors duration-500 overflow-hidden gold-glow is-visible">
+                    <div class="px-6 sm:px-8 pt-6 pb-4 flex items-center justify-between border-b border-white/5">
+                        <span class="text-xs uppercase tracking-[0.2em] text-gold font-medium">Bölüm 08 • Sınıf Gezisi</span>
+                        <span class="font-serif italic text-zinc-500 text-sm">08 / 09</span>
+                    </div>
+
+                    <div class="p-4 sm:p-6 pb-0">
+                        <div class="relative rounded-2xl overflow-hidden bg-obsidian border border-gold/15 aspect-[4/5] sm:aspect-[4/4] max-h-[540px] mx-auto group">
+                            <img id="img-preview-8" src="chapter-08.jpg" onerror="this.onerror=null; this.src='https://placehold.co/800x1000/16161c/d4af37?text=Bolum+08%0AP%C4%B1narba%C5%9F%C4%B1%20S%C4%B1n%C4%B1f%20Gezisi';" alt="Pınarbaşı Sınıf Gezisi" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]">
+                            <div class="absolute inset-0 bg-gradient-to-t from-carddark via-transparent to-transparent opacity-40 pointer-events-none"></div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 space-y-6">
+                        <div>
+                            <h2 class="font-serif text-2xl sm:text-3xl text-white font-semibold mb-3 tracking-tight">
+                                Pınarbaşı Sınıf Gezisi
+                            </h2>
+                            <p class="text-zinc-300 text-sm sm:text-base font-light leading-relaxed">
+                                "Sınıfça gezi için Pınarbaşı'na gittiğimiz o gün... Gondola bindiğimiz, gezip dolaştığımız, yemek yiyip kahkahalarla eğlendiğimiz o anlar... Çok küçüktük, samimiydik, yeni yeni büyüyorduk; çoğu şeyi ilk kez beraber yaşadık ve o gün çok anı biriktirdik."
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div id="eq-8" class="flex items-end gap-1 h-5 w-6 shrink-0 justify-center">
+                                    <span class="bar-1 w-1 bg-gold/60 rounded-full h-1.5 transition-all"></span>
+                                    <span class="bar-2 w-1 bg-gold/60 rounded-full h-3 transition-all"></span>
+                                    <span class="bar-3 w-1 bg-gold/60 rounded-full h-2 transition-all"></span>
+                                    <span class="bar-4 w-1 bg-gold/60 rounded-full h-1.5 transition-all"></span>
+                                </div>
+                                <div class="truncate">
+                                    <p class="text-[11px] uppercase tracking-widest text-zinc-400">Bu Anının Şarkısı</p>
+                                    <p class="text-sm font-medium text-gold-light truncate">Mücevher</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <a href="https://www.youtube.com/results?search_query=M%C3%BCcevher%20dinle" target="_blank" rel="noopener noreferrer" title="Şarkıyı tarayıcıda / YouTube'da aç" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-navy/90 hover:bg-navy text-zinc-200 hover:text-gold-light border border-white/15 text-xs font-medium transition-all">
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-gold text-[11px]"></i>
+                                    <span>YouTube / Ara</span>
+                                </a>
+                                <button type="button" id="play-btn-8" onclick="toggleChapterAudio(8)" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gold/10 hover:bg-gold text-gold hover:text-obsidian border border-gold/40 text-xs sm:text-sm font-medium transition-all cursor-pointer">
+                                    <i id="play-icon-8" class="fa-solid fa-play"></i>
+                                    <span id="play-text-8">Şarkıyı Çal</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                
+                <article id="bolum-9" class="reveal-card relative rounded-3xl bg-carddark border border-white/10 hover:border-gold/30 transition-colors duration-500 overflow-hidden gold-glow is-visible">
+                    <div class="px-6 sm:px-8 pt-6 pb-4 flex items-center justify-between border-b border-white/5">
+                        <span class="text-xs uppercase tracking-[0.2em] text-gold font-medium">Bölüm 09 • Mezuniyet Gecesi Finali</span>
+                        <span class="font-serif italic text-zinc-500 text-sm">09 / 09</span>
+                    </div>
+
+                    <div class="p-4 sm:p-6 pb-0">
+                        <div class="relative rounded-2xl overflow-hidden bg-obsidian border border-gold/15 aspect-[4/5] sm:aspect-[4/4] max-h-[540px] mx-auto group">
+                            <img id="img-preview-9" src="chapter-09.jpg" onerror="this.onerror=null; this.src='https://placehold.co/800x1000/16161c/d4af37?text=Bolum+09%0AMezuniyet%20Gecesi%20Finali';" alt="Mezuniyet Gecesi Finali" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]">
+                            <div class="absolute inset-0 bg-gradient-to-t from-carddark via-transparent to-transparent opacity-40 pointer-events-none"></div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 space-y-6">
+                        <div>
+                            <h2 class="font-serif text-2xl sm:text-3xl text-white font-semibold mb-3 tracking-tight">
+                                Mezuniyet Gecesi Finali
+                            </h2>
+                            <p class="text-zinc-300 text-sm sm:text-base font-light leading-relaxed">
+                                "Mezuniyet gününde son kez yan yana çekildiğimiz o fotoğraf... Birbirimizi hâlâ sevdiğimizi bilmeden, sevgimizi nasıl göstereceğimizi bilemeden öylece solup gittik. Dans ettik, eğlendik, dört yılın duygusunu bir güne sığdırdık. Geçmişe dönsem o gün yanından hiç ayrılmaz, daha çok sarılır, elini tutar, seni sevdiğimi haykırır ve yeniden barışmak için elimden geleni yapardım."
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div id="eq-9" class="flex items-end gap-1 h-5 w-6 shrink-0 justify-center">
+                                    <span class="bar-1 w-1 bg-gold/60 rounded-full h-1.5 transition-all"></span>
+                                    <span class="bar-2 w-1 bg-gold/60 rounded-full h-3 transition-all"></span>
+                                    <span class="bar-3 w-1 bg-gold/60 rounded-full h-2 transition-all"></span>
+                                    <span class="bar-4 w-1 bg-gold/60 rounded-full h-1.5 transition-all"></span>
+                                </div>
+                                <div class="truncate">
+                                    <p class="text-[11px] uppercase tracking-widest text-zinc-400">Bu Anının Şarkısı</p>
+                                    <p class="text-sm font-medium text-gold-light truncate">Erol Evgin - Tüm Bir Yaşam</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <a href="https://www.youtube.com/results?search_query=Erol%20Evgin%20-%20T%C3%BCm%20Bir%20Ya%C5%9Fam%20dinle" target="_blank" rel="noopener noreferrer" title="Şarkıyı tarayıcıda / YouTube'da aç" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-navy/90 hover:bg-navy text-zinc-200 hover:text-gold-light border border-white/15 text-xs font-medium transition-all">
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-gold text-[11px]"></i>
+                                    <span>YouTube / Ara</span>
+                                </a>
+                                <button type="button" id="play-btn-9" onclick="toggleChapterAudio(9)" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gold/10 hover:bg-gold text-gold hover:text-obsidian border border-gold/40 text-xs sm:text-sm font-medium transition-all cursor-pointer">
+                                    <i id="play-icon-9" class="fa-solid fa-play"></i>
+                                    <span id="play-text-9">Şarkıyı Çal</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                </main>
+
+    <!-- ========================================== -->
+    <!-- 3. FİNAL & WHATSAPP BARIŞMA ÇAĞRISI        -->
+    <!-- ========================================== -->
+    <footer class="relative py-24 sm:py-32 px-5 text-center border-t border-gold/15 star-bg overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none flex items-center justify-center">
+            <div class="w-[300px] h-[300px] sm:w-[480px] sm:h-[480px] rounded-full bg-gold/10 blur-[120px]"></div>
+        </div>
+
+        <div class="relative z-10 max-w-xl mx-auto p-8 sm:p-12 rounded-3xl bg-carddark/90 border border-gold/25 gold-glow">
+            <div class="w-12 h-12 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center mx-auto mb-6 text-gold">
+                <i class="fa-solid fa-heart text-lg"></i>
+            </div>
+
+            <h2 class="font-serif text-2xl sm:text-4xl text-white font-semibold mb-5 leading-snug">
+                Satırların Sonu Değil, <span class="italic text-gold font-normal">Yeni Bir Başlangıç</span>
+            </h2>
+
+            <p class="text-zinc-300 text-sm sm:text-base font-light leading-relaxed mb-9">
+                Zehra, bu satırların sonu değil; istersek en güzel başlangıcı olabilir. Seninle yeniden konuşmayı, gözlerinin içine bakıp her şeyi baştan yazmayı çok istiyorum.
+            </p>
+
+            <a id="whatsapp-cta" href="https://wa.me/905355547615?text=Siteyi%20g%C3%B6rd%C3%BCm%2C%20konu%C5%9Fal%C4%B1m%20m%C4%B1%3F" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-gold-dark via-gold to-gold-dark text-obsidian font-semibold text-sm sm:text-base tracking-wide shadow-xl hover:brightness-110 active:scale-[0.99] transition-all">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Bana Yaz, Yeniden Başlayalım</span>
+            </a>
+
+            <p class="text-[11px] text-zinc-500 mt-6 tracking-wider uppercase">
+                Sadece senin için hazırlandı
+            </p>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- ÖZELLEŞTİRME & TEK TIKLA İNDİRME MODALI     -->
+    <!-- ========================================== -->
+    
+
+    <!-- Bilgilendirme Kutusu -->
+    <div id="toast-box" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-charcoal border border-gold text-gold-light text-xs sm:text-sm shadow-2xl hidden">WhatsApp numaran güncellendi ve kaydedildi!</div>
+
+    <script>
+        // ==========================================
+        // 1. DOKUZ BÖLÜMÜN VERİ YAPISI
+        // ==========================================
+        const memoriesData = [{"id":1,"tag":"Bölüm 01 &bull; İlk Tanışma / Masum Günler","title":"En Saf Başlangıç","photo":"chapter-01.jpg","songTitle":"Umut Kaya - Mor Yazma","songFile":"chapter-01.mp3","songLink":"","notes":[261.63,329.63,392,493.88],"text":"Her şeyin en saf, en masum olduğu zamanlar... Gezi yollarında kulağımızda 'Mor Yazma' çalarken, omzuma yaslandığın o ilk anlardaki huzuru hiç unutmadım."},{"id":2,"tag":"Bölüm 02 &bull; Okuldaki Maskeli An","title":"Okulda Maskeli Eğlenceli An","photo":"chapter-02.jpg","songTitle":"Pinhani - Hele Bi Gel","songFile":"chapter-02.mp3","songLink":"","notes":[293.66,349.23,440,523.25],"text":"Okul koridorlarında senin getirdiğin maskelerle neşelendiğimiz, her şeye rağmen sadece yan yana olduğumuz için içimizin kıpır kıpır olduğu o eğlenceli gün... En sıradan anı bile seninle güzelleşiyordu."},{"id":3,"tag":"Bölüm 03 &bull; Göz Göze Bakış ve Mezuniyet","title":"Göz Göze Bakış ve Mezuniyet","photo":"chapter-03.jpg","songTitle":"Yüzyüzeyken Konuşuruz - Dinle Beni Bi'","songFile":"chapter-03.mp3","songLink":"","notes":[220,261.63,329.63,392],"text":"Okul sıralarında göz göze geldiğimiz, sessizce birbirimizi anladığımız o derin bakışlar ve mezuniyet gününe uzanan yolculuk... Zaman geçti ama gözlerinin içine baktığımda hissettiklerim hiç eksilmedi."},{"id":4,"tag":"Bölüm 04 &bull; Pınarbaşı Buluşması","title":"Pınarbaşı Buluşması ve Derin Sohbet","photo":"chapter-04.jpg","songTitle":"Pınar Başından Bulanır","songFile":"chapter-04.mp3","songLink":"","notes":[246.94,293.66,369.99,440],"text":"Uzun bir ayrılığın ardından yeniden kavuştuğumuz o gün... Dışarıda buluşabildiğimiz nadir anlardan birinde Pınarbaşı'nda bol bol sarılıp içimizi açtığımız, derin sohbetlerle birbirimize yeniden yaklaştığımız o gün kalbimde bambaşka bir yerde duruyor."},{"id":5,"tag":"Bölüm 05 &bull; İstanbul Dönüşü","title":"İstanbul Dönüşü Süpermarket Anısı","photo":"chapter-05.jpg","songTitle":"Emre Aydın - Belki Bir Gün Özlersin","songFile":"chapter-05.mp3","songLink":"","notes":[196,246.94,293.66,369.99],"text":"İstanbul'dan yeni gelmiştim ve senin için aldığım hediyelerle kavuşmuştuk. Süpermarket reyonları arasında oyalandığımız, topla oynadığımız, resmen evli çiftler gibi takıldığımız o gün... En sevdiğim günlerden biri olarak içimde yaşıyor."},{"id":6,"tag":"Bölüm 06 &bull; Sınıf Kapısı","title":"Sınıf Kapısındaki Kare","photo":"chapter-06.jpg","songTitle":"Hersi Zerdüş - Kurban Olurum","songFile":"chapter-06.mp3","songLink":"","notes":[220,277.18,329.63,415.3],"text":"Sabah sınıfın kapısında çekildiğimiz o kare... Başkalarına sıradan gelebilir ama seninle geçen her gün, her an benim için çok özeldi; o sabahın tazeliğini ve güzelliğini kelimelere sığdırmak zor."},{"id":7,"tag":"Bölüm 07 &bull; Yanak Yanağa","title":"Yanak Yanağa Yakın Kare","photo":"chapter-07.jpg","songTitle":"Gözlerinde Ki Ay Mavi","songFile":"chapter-07.mp3","songLink":"","notes":[261.63,311.13,392,466.16],"text":"Sadece gözlerimizin göründüğü bu yakın karede sanki gözlerimizin içi gülüyor... Gözlerine baktığımda aşkı, sevdayı, saygıyı, geleceğimi ve içten içe büyüyemeyen o çocuğu görüyordum. Yanağın yanağımın üstündeyken içim kıpır kıpırdı."},{"id":8,"tag":"Bölüm 08 &bull; Sınıf Gezisi","title":"Pınarbaşı Sınıf Gezisi","photo":"chapter-08.jpg","songTitle":"Mücevher","songFile":"chapter-08.mp3","songLink":"","notes":[293.66,369.99,440,554.37],"text":"Sınıfça gezi için Pınarbaşı'na gittiğimiz o gün... Gondola bindiğimiz, gezip dolaştığımız, yemek yiyip kahkahalarla eğlendiğimiz o anlar... Çok küçüktük, samimiydik, yeni yeni büyüyorduk; çoğu şeyi ilk kez beraber yaşadık ve o gün çok anı biriktirdik."},{"id":9,"tag":"Bölüm 09 &bull; Mezuniyet Gecesi Finali","title":"Mezuniyet Gecesi Finali","photo":"chapter-09.jpg","songTitle":"Erol Evgin - Tüm Bir Yaşam","songFile":"chapter-09.mp3","songLink":"","notes":[220,261.63,329.63,440],"text":"Mezuniyet gününde son kez yan yana çekildiğimiz o fotoğraf... Birbirimizi hâlâ sevdiğimizi bilmeden, sevgimizi nasıl göstereceğimizi bilemeden öylece solup gittik. Dans ettik, eğlendik, dört yılın duygusunu bir güne sığdırdık. Geçmişe dönsem o gün yanından hiç ayrılmaz, daha çok sarılır, elini tutar, seni sevdiğimi haykırır ve yeniden barışmak için elimden geleni yapardım."}];
+
+        // ==========================================
+        // 2. SAYFA İÇERİĞİNİ OLUŞTURMA
+        // ==========================================
+        function getFallbackPlaceholder(item) {
+            return `https://placehold.co/800x1000/16161c/d4af37?text=Bolum+0${item.id}%0A${encodeURIComponent(item.title)}`;
+        }
+
+        function renderChapters() {
+            const container = document.getElementById('memories-container');
+            container.innerHTML = memoriesData.map((item) => {
+                const fallbackUrl = getFallbackPlaceholder(item);
+                const imgSrc = item.photo && item.photo.trim() ? item.photo : fallbackUrl;
+                return `
+                <article id="bolum-${item.id}" class="reveal-card relative rounded-3xl bg-carddark border border-white/10 hover:border-gold/30 transition-colors duration-500 overflow-hidden gold-glow">
+                    <div class="px-6 sm:px-8 pt-6 pb-4 flex items-center justify-between border-b border-white/5">
+                        <span class="text-xs uppercase tracking-[0.2em] text-gold font-medium">${item.tag}</span>
+                        <span class="font-serif italic text-zinc-500 text-sm">0${item.id} / 09</span>
+                    </div>
+
+                    <div class="p-4 sm:p-6 pb-0">
+                        <div class="relative rounded-2xl overflow-hidden bg-obsidian border border-gold/15 aspect-[4/5] sm:aspect-[4/4] max-h-[540px] mx-auto group">
+                            <img id="img-preview-${item.id}"
+                                 src="${imgSrc}"
+                                 loading="lazy" decoding="async"
+                                 onerror="this.onerror=null; this.src='${fallbackUrl}';"
+                                 alt="${item.title}"
+                                 class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]">
+                            <div class="absolute inset-0 bg-gradient-to-t from-carddark via-transparent to-transparent opacity-40 pointer-events-none"></div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 space-y-6">
+                        <div>
+                            <h2 class="font-serif text-2xl sm:text-3xl text-white font-semibold mb-3 tracking-tight">
+                                ${item.title}
+                            </h2>
+                            <p class="text-zinc-300 text-sm sm:text-base font-light leading-relaxed">
+                                "${item.text}"
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div id="eq-${item.id}" class="flex items-end gap-1 h-5 w-6 shrink-0 justify-center">
+                                    <span class="bar-1 w-1 bg-gold/60 rounded-full h-1.5 transition-all"></span>
+                                    <span class="bar-2 w-1 bg-gold/60 rounded-full h-3 transition-all"></span>
+                                    <span class="bar-3 w-1 bg-gold/60 rounded-full h-2 transition-all"></span>
+                                    <span class="bar-4 w-1 bg-gold/60 rounded-full h-1.5 transition-all"></span>
+                                </div>
+                                <div class="truncate">
+                                    <p class="text-[11px] uppercase tracking-widest text-zinc-400">Bu Anının Şarkısı</p>
+                                    <p class="text-sm font-medium text-gold-light truncate">${item.songTitle}</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <a href="${getSongSearchUrl(item)}" target="_blank" rel="noopener noreferrer"
+                                   title="Şarkıyı tarayıcıda / YouTube'da aç"
+                                   class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-navy/90 hover:bg-navy text-zinc-200 hover:text-gold-light border border-white/15 text-xs font-medium transition-all">
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-gold text-[11px]"></i>
+                                    <span>${item.songLink ? 'Bağlantıyı Aç' : 'YouTube / Ara'}</span>
+                                </a>
+                                <button type="button" id="play-btn-${item.id}" onclick="toggleChapterAudio(${item.id})"
+                                        class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gold/10 hover:bg-gold text-gold hover:text-obsidian border border-gold/40 text-xs sm:text-sm font-medium transition-all cursor-pointer">
+                                    <i id="play-icon-${item.id}" class="fa-solid fa-play"></i>
+                                    <span id="play-text-${item.id}">Şarkıyı Çal</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 3. AKILLI SES YÖNETİMİ
+        // ==========================================
+        const audioEl = document.getElementById('global-audio');
+        let currentPlayingId = null;
+        let synthInterval = null;
+        let audioCtx = null;
+
+        function isDirectAudioUrl(url) {
+            if (!url) return false;
+            const trimmed = url.trim();
+            if (trimmed.startsWith('data:audio/')) return true;
+            return /\.(mp3|wav|m4a|ogg|aac|webm)(\?|#|$)/i.test(trimmed);
+        }
+
+        function getSongSearchUrl(item) {
+            if (item && item.songLink && item.songLink.trim()) {
+                const raw = item.songLink.trim();
+                return /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+            }
+            const query = encodeURIComponent(`${item.songTitle} dinle`);
+            return `https://www.youtube.com/results?search_query=${query}`;
+        }
+
+        function getPlayableAudioSource(item) {
+            if (item.songFile && item.songFile.startsWith('data:audio/')) {
+                return item.songFile;
+            }
+            if (item.songLink && isDirectAudioUrl(item.songLink)) {
+                const raw = item.songLink.trim();
+                return /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+            }
+            return item.songFile || '';
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            box.textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(box._timer);
+            box._timer = setTimeout(() => box.classList.add('hidden'), 3500);
+        }
+
+        function startFallbackPiano(notes) {
+            stopFallbackPiano();
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                let step = 0;
+                const playNote = () => {
+                    if (!audioCtx) return;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(notes[step % notes.length], audioCtx.currentTime);
+
+                    gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.15);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 1.9);
+                    step++;
+                };
+                playNote();
+                synthInterval = setInterval(playNote, 1100);
+            } catch (e) {
+                console.warn("Web Audio başlatılamadı:", e);
+            }
+        }
+
+        function stopFallbackPiano() {
+            if (synthInterval) {
+                clearInterval(synthInterval);
+                synthInterval = null;
+            }
+        }
+
+        function resetAllPlayerUI() {
+            memoriesData.forEach(item => {
+                const btn = document.getElementById(`play-btn-${item.id}`);
+                const icon = document.getElementById(`play-icon-${item.id}`);
+                const text = document.getElementById(`play-text-${item.id}`);
+                const eq = document.getElementById(`eq-${item.id}`);
+                if (btn) {
+                    btn.classList.remove('bg-gold', 'text-obsidian');
+                    btn.classList.add('bg-gold/10', 'text-gold');
+                }
+                if (icon) icon.className = 'fa-solid fa-play';
+                if (text) text.textContent = 'Şarkıyı Çal';
+                if (eq) eq.classList.remove('eq-playing');
+            });
+            document.getElementById('floating-player').classList.add('hidden');
+        }
+
+        function stopCurrentAudio() {
+            audioEl.pause();
+            audioEl.currentTime = 0;
+            stopFallbackPiano();
+            currentPlayingId = null;
+            resetAllPlayerUI();
+        }
+
+        function toggleChapterAudio(id) {
+            if (currentPlayingId === id) {
+                stopCurrentAudio();
+                return;
+            }
+
+            stopCurrentAudio();
+
+            const item = memoriesData.find(m => m.id === id);
+            if (!item) return;
+
+            currentPlayingId = id;
+
+            const btn = document.getElementById(`play-btn-${id}`);
+            const icon = document.getElementById(`play-icon-${id}`);
+            const text = document.getElementById(`play-text-${id}`);
+            const eq = document.getElementById(`eq-${id}`);
+
+            btn.classList.remove('bg-gold/10', 'text-gold');
+            btn.classList.add('bg-gold', 'text-obsidian');
+            icon.className = 'fa-solid fa-pause';
+            text.textContent = 'Durdur';
+            eq.classList.add('eq-playing');
+
+            document.getElementById('floating-song-title').textContent = item.songTitle;
+            document.getElementById('floating-player').classList.remove('hidden');
+
+            const sourceUrl = getPlayableAudioSource(item);
+            if (sourceUrl) {
+                audioEl.src = sourceUrl;
+                const playPromise = audioEl.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(() => {
+                        if (item.songLink && !isDirectAudioUrl(item.songLink)) {
+                            showToast("Bu bağlantı harici bir sayfa; 'Bağlantıyı Aç' ile açabilirsin. Ambiyans çalıyor.");
+                        }
+                        startFallbackPiano(item.notes);
+                    });
+                }
+            } else {
+                startFallbackPiano(item.notes);
+            }
+        }
+
+        audioEl.addEventListener('ended', () => {
+            stopCurrentAudio();
+        });
+
+        // ==========================================
+        // 4. SCROLL ANİMASYONLARI
+        // ==========================================
+        function initScrollReveal() {
+            const cards = document.querySelectorAll('.reveal-card');
+            if (!('IntersectionObserver' in window)) {
+                cards.forEach(c => c.classList.add('is-visible'));
+                return;
+            }
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.08 });
+
+            cards.forEach(card => {
+                card.classList.add('is-visible');
+                observer.observe(card);
+            });
+        }
+
+        // ==========================================
+        // 5. LOCALSTORAGE, ÖZELLEŞTİRME & DIŞA AKTARMA
+        // ==========================================
+        const STORAGE_KEY = "zehra_ozel_site_durumu_v1";
+
+        function saveStateToLocalStorage() {
+            try {
+                const phoneInput = document.getElementById('input-phone');
+                const cta = document.getElementById('whatsapp-cta');
+                const payload = {
+                    phone: phoneInput ? phoneInput.value : '',
+                    whatsappHref: cta ? cta.href : '',
+                    chapters: memoriesData.map(item => ({
+                        id: item.id,
+                        photo: item.photo,
+                        songFile: item.songFile,
+                        songLink: item.songLink || ''
+                    }))
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            } catch (err) {
+                console.warn("localStorage kayıt uyarısı:", err);
+            }
+        }
+
+        function loadStateFromLocalStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (parsed.phone) {
+                    const phoneInput = document.getElementById('input-phone');
+                    if (phoneInput) phoneInput.value = parsed.phone;
+                }
+                if (parsed.whatsappHref) {
+                    const cta = document.getElementById('whatsapp-cta');
+                    if (cta) cta.href = parsed.whatsappHref;
+                }
+                if (Array.isArray(parsed.chapters)) {
+                    parsed.chapters.forEach(savedItem => {
+                        const target = memoriesData.find(m => m.id === savedItem.id);
+                        if (target) {
+                            if (savedItem.photo) target.photo = savedItem.photo;
+                            if (savedItem.songFile) target.songFile = savedItem.songFile;
+                            if (typeof savedItem.songLink === 'string') target.songLink = savedItem.songLink;
+                        }
+                    });
+                }
+            } catch (err) {
+                console.warn("localStorage okuma hatası:", err);
+            }
+        }
+
+        function toggleSetupModal() {
+            const modal = document.getElementById('setup-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        function updatePhoneNumber(val) {
+            const cleaned = val.replace(/\D/g, '');
+            const cta = document.getElementById('whatsapp-cta');
+            if (cleaned.length >= 10) {
+                const msg = encodeURIComponent("Siteyi gördüm, konuşalım mı?");
+                cta.href = `https://wa.me/${cleaned}?text=${msg}`;
+                saveStateToLocalStorage();
+                showToast("WhatsApp numaran güncellendi ve kaydedildi!");
+            }
+        }
+
+        function updateSongLink(id, linkVal) {
+            const item = memoriesData.find(m => m.id === id);
+            if (!item) return;
+            item.songLink = linkVal.trim();
+            saveStateToLocalStorage();
+            renderChapters();
+            initScrollReveal();
+            if (item.songLink) {
+                showToast(`Bölüm 0${id} şarkı bağlantısı kaydedildi!`);
+            }
+        }
+
+        function openSongSearchFromModal(id) {
+            const item = memoriesData.find(m => m.id === id);
+            if (!item) return;
+            const url = getSongSearchUrl(item);
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        function renderModalInputs() {
+            const list = document.getElementById('modal-chapters-list');
+            list.innerHTML = memoriesData.map(item => {
+                const hasPhoto = item.photo && (item.photo.startsWith('data:image/') || /^assets\//.test(item.photo));
+                const hasSongFile = item.songFile && (item.songFile.startsWith('data:audio/') || /^assets\//.test(item.songFile));
+                return `
+                <div class="p-4 rounded-2xl bg-navy/60 border border-white/10 space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs text-gold font-semibold">0${item.id}. ${item.title}</span>
+                            <p class="text-xs text-zinc-300 font-medium">${item.songTitle}</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-zinc-200 transition">
+                                <i class="fa-regular fa-image text-gold mr-1"></i>
+                                <span id="lbl-photo-${item.id}">${hasPhoto ? 'Foto Hazır ✓' : 'Foto Seç'}</span>
+                                <input type="file" accept="image/*" class="hidden" onchange="handleLocalFile(${item.id}, 'photo', this)">
+                            </label>
+                            <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-zinc-200 transition">
+                                <i class="fa-solid fa-music text-gold mr-1"></i>
+                                <span id="lbl-song-${item.id}">${hasSongFile ? 'Dosya Hazır ✓' : '1) Dosya Yükle'}</span>
+                                <input type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac" class="hidden" onchange="handleLocalFile(${item.id}, 'song', this)">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                        <input type="text"
+                               value="${item.songLink ? item.songLink.replace(/"/g, '&quot;') : ''}"
+                               placeholder="2) Şarkı linki veya ses URL'si yapıştır"
+                               onchange="updateSongLink(${item.id}, this.value)"
+                               class="flex-1 px-3 py-2 rounded-xl bg-obsidian/90 border border-white/15 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-gold">
+                        <button type="button" onclick="openSongSearchFromModal(${item.id})"
+                                class="px-3 py-2 rounded-xl bg-gold/10 hover:bg-gold text-gold hover:text-obsidian border border-gold/30 text-xs font-medium transition flex items-center justify-center gap-1.5 shrink-0 cursor-pointer">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span>YouTube / Ara</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        }
+
+        function handleLocalFile(id, type, input) {
+            const file = input.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                const item = memoriesData.find(m => m.id === id);
+                if (type === 'photo') {
+                    item.photo = dataUrl;
+                    const imgEl = document.getElementById(`img-preview-${id}`);
+                    if (imgEl) imgEl.src = dataUrl;
+                    document.getElementById(`lbl-photo-${id}`).textContent = "Foto Hazır ✓";
+                } else if (type === 'song') {
+                    item.songFile = dataUrl;
+                    document.getElementById(`lbl-song-${id}`).textContent = "Dosya Hazır ✓";
+                }
+                saveStateToLocalStorage();
+                showToast(`Bölüm 0${id} için ${type === 'photo' ? 'fotoğraf' : 'ses dosyası'} eklendi ve kaydedildi!`);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function exportStandaloneHTML() {
+            const statusEl = document.getElementById('export-status');
+            statusEl.textContent = "Dosya hazırlanıyor, lütfen bekle...";
+            saveStateToLocalStorage();
+
+            const toDataUrl = async (value) => {
+                if (!value || value.startsWith('data:') || /^https?:\/\//i.test(value)) return value;
+                const response = await fetch(value);
+                if (!response.ok) throw new Error("Dosya dışa aktarılamadı: " + value);
+                const blob = await response.blob();
+                return await new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result);
+                    reader.onerror = reject;
+                    reader.readAsDataURL(blob);
+                });
+            };
+
+            try {
+                const exportMemories = await Promise.all(memoriesData.map(async (item) => ({
+                    ...item,
+                    photo: await toDataUrl(item.photo),
+                    songFile: await toDataUrl(item.songFile)
+                })));
+
+                const docClone = document.documentElement.cloneNode(true);
+
+                const setupBtn = docClone.querySelector('#setup-trigger-wrap');
+                if (setupBtn) setupBtn.remove();
+                const setupModal = docClone.querySelector('#setup-modal');
+                if (setupModal) setupModal.remove();
+
+                const scripts = docClone.querySelectorAll('script');
+                scripts.forEach(sc => {
+                    if (sc.textContent.includes('const memoriesData =')) {
+                        sc.textContent = sc.textContent.replace(
+                            /const memoriesData = \[[\s\S]*?\];/,
+                            `const memoriesData = ${JSON.stringify(exportMemories)};`
+                        );
+                    }
+                });
+
+                const finalHtml = "<!DOCTYPE html>\n" + docClone.outerHTML;
+                const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = "Zehra_Icin_Ozel.html";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                statusEl.textContent = "İndirildi! 'Zehra_Icin_Ozel.html' dosyasını doğrudan gönderebilirsin.";
+                showToast("Zehra_Icin_Ozel.html başarıyla indirildi!");
+            } catch (err) {
+                console.error(err);
+                statusEl.textContent = "Dışa aktarma sırasında bir hata oluştu.";
+                showToast("Dosya dışa aktarılamadı. Lütfen tekrar dene.");
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadStateFromLocalStorage();
+            renderChapters();
+            renderModalInputs();
+            initScrollReveal();
+        });
+    </script>
+
+</body></html>
